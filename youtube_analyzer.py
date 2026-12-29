@@ -34,7 +34,7 @@ def split_text(text, size=5000):
     parts = []
     part = ""
     for line in text.split("\n"):
-        if len(part) + len(line) > size:
+        if part and len(part) + len(line) > size:
             parts.append(part)
             part = ""
         part += line + "\n"
@@ -53,8 +53,9 @@ def ask_ai(agent, part):
 
 
 # Step 5: Join all parts into one report
-def analyze(agent, url):
-    captions = get_captions(url)
+def analyze(agent, url, transcript=""):
+    # Use the pasted transcript, otherwise get captions from YouTube
+    captions = transcript.strip() or get_captions(url)
     if captions.startswith(("Error", "No ")):
         return None, captions          # (report, error)
 
