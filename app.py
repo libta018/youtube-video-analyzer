@@ -13,15 +13,17 @@ def get_agent():
 agent = get_agent()
 
 video_url = st.text_input("Enter Youtube Video Link")
+transcript = st.text_area("Or paste the transcript here (use this if the link does not work)")
 button = st.button("Analyze Video", type="primary")
 
 if button:
-    if not video_url:
-        st.warning("Please enter a video link first.")
+    if not video_url and not transcript.strip():
+        st.warning("Please enter a video link or paste a transcript.")
     else:
-        st.video(video_url)
+        if video_url:
+            st.video(video_url)
         with st.spinner("Analyzing video.... long videos take more time"):
-            report, error = analyze(agent, video_url)
+            report, error = analyze(agent, video_url, transcript)
 
         if error:
             st.error(f"Error: {error}")
