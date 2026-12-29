@@ -15,7 +15,7 @@ def build_youtube_agent():
         model=Groq(id="openai/gpt-oss-120b", max_tokens=2500),
         instructions="""
             You are an expert YouTube video analyst.
-            Write in the same language as the transcript.
+            Always write in simple English, even if the transcript is in Hindi.
             Use only the transcript. Do not guess anything.
             Give headings, timestamps, a detailed summary and key points.
         """,
@@ -45,7 +45,7 @@ def split_text(text, size=5000):
 # Step 4: Ask the AI, wait 60 seconds if the rate limit is reached
 def ask_ai(agent, part):
     for attempt in range(4):
-        response = agent.run(f"Make detailed notes of this video part:\n{part}")
+        response = agent.run(f"Make detailed notes in English of this video part:\n{part}")
         if response.status != RunStatus.error or "rate_limit" not in str(response.content):
             break
         time.sleep(60)
